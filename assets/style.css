@@ -244,8 +244,34 @@ article {
   margin-top: 0;
 }
 
-.feed-link {
-  font-size: 1.1rem;
+.blog-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 4rem;
+  margin-bottom: 1.5rem;
+}
+
+.blog-heading h1 {
+  margin: 0;
+}
+
+.blog-heading a.feed-link {
+  display: inline-flex;
+  padding: 0.35rem;
+  color: var(--tufte-brown);
+  text-decoration: none;
+}
+
+.icon-rss {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: currentColor;
+}
+
+.blog-heading a.feed-link:hover,
+.blog-heading a.feed-link:focus-visible {
+  color: #111;
 }
 
 .post-list {
@@ -405,6 +431,15 @@ nav.pager {
 
   nav.pager {
     border-bottom: none;
+  }
+
+  .blog-heading a.feed-link {
+    color: #aaa;
+  }
+
+  .blog-heading a.feed-link:hover,
+  .blog-heading a.feed-link:focus-visible {
+    color: #ddd;
   }
 }
 
