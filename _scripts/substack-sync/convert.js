@@ -59,12 +59,38 @@ function frontMatter(fields) {
   return lines.join("\n");
 }
 
-function embedLink(node, slugs) {
-  if (hasClass(node, "twitter-embed")) {
-    const { url, name, username } = dataAttrs(node);
-    if (!url) throw new Error("Tweet embed has no URL");
-    return block(`[Post by ${escapeAlt(name || username || "unknown")}${username ? ` (@${username})` : ""}](${escapeHref(url)})`);
+function plainText(node, html) {
+  const holder = node.ownerDocument.createElement("div");
+  holder.innerHTML = html || "";
+  return holder.textContent.replace(/\s*https:\/\/t\.co\/\S+\s*$/, "").trim();
+}
+
+function isoDate(value) {
+  const date = new Date(value);
+  return value && !Number.isNaN(date.getTime()) ? date.toISOString() : null;
+}
+
+function tweetBlock(node, addImage) {
+  const attrs = dataAttrs(node);
+  if (!attrs.url) throw new Error("Tweet embed has no URL");
+  const tweet = {
+    url: attrs.url,
+    name: attrs.name || "",
+    username: attrs.username || "",
+    date: isoDate(attrs.date),
+    text: plainText(node, attrs.full_text),
+    photos: (attrs.photos || []).filter((photo) => photo && photo.img_url).map((photo) => ({ src: addImage(photo.img_url), alt: photo.alt_text || "" })),
+  };
+  const quoted = attrs.quoted_tweet || {};
+  if (quoted.full_text || quoted.username || quoted.name) {
+    tweet.quoted = { name: quoted.name || "", username: quoted.username || "", text: plainText(node, quoted.full_text) };
   }
+  const json = JSON.stringify(tweet, null, 2).replace(/`/g, "\\u0060");
+  return block("```tweet\n" + json + "\n```");
+}
+
+function embedLink(node, slugs, addImage) {
+  if (hasClass(node, "twitter-embed")) return tweetBlock(node, addImage);
   if (hasClass(node, "digest-post-embed")) {
     const { canonical_url: url, title } = dataAttrs(node);
     if (!url) throw new Error("Embedded post has no URL");
@@ -85,7 +111,7 @@ function createConverter({ slug, slugs, images, footnotes }) {
     codeBlockStyle: "fenced",
     bulletListMarker: "-",
     emDelimiter: "*",
-    blankReplacement: (content, node) => embedLink(node, slugs) ?? (node.isBlock ? "\n\n" : ""),
+    blankReplacement: (content, node) => embedLink(node, slugs, addImage) ?? (node.isBlock ? "\n\n" : ""),
   });
 
   service.addRule("links", {
@@ -135,7 +161,7 @@ function createConverter({ slug, slugs, images, footnotes }) {
 
   service.addRule("embeds", {
     filter: (node) => hasClass(node, "twitter-embed") || hasClass(node, "digest-post-embed"),
-    replacement: (content, node) => embedLink(node, slugs),
+    replacement: (content, node) => embedLink(node, slugs, addImage),
   });
 
   service.addRule("captionedImages", {

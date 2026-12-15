@@ -6,6 +6,7 @@ const matter = require("gray-matter");
 const MarkdownIt = require("markdown-it");
 const tufteMarkdown = require("../../../lib/tufte-markdown");
 const { convertBody, renderPost, postType, blogchains } = require("../convert");
+const { tweetEmbed } = require("../../../lib/tweet-embed");
 const { fixture, post } = require("./helpers");
 
 const slugs = new Set(["this-new-years-try-a-strategy-instead", "claudatouillie"]);
@@ -18,6 +19,9 @@ test("each fixture contains the element it is named for", () => {
     "subscribe-widget.html": "subscription-widget",
     "youtube.html": 'class="youtube-wrap"',
     "tweet.html": 'class="twitter-embed"',
+    "tweet-markup.html": "tweet-fake-link",
+    "tweet-photo.html": "pbs.substack.com/media/",
+    "tweet-quoted.html": "quoted_tweet&quot;:{&quot;full_text",
     "digest-embed.html": 'class="digest-post-embed"',
     "pullquote.html": 'class="pullquote"',
     "cross-link.html": 'href="https://www.statetransition.co/p/',
@@ -76,8 +80,80 @@ test("a YouTube embed without a video id fails loudly", () => {
   assert.throws(() => convertBody('<div class="youtube-wrap" data-attrs="{}"><iframe src="x"></iframe></div>', { slug: "s", slugs }), /no video id/);
 });
 
-test("tweet embeds become links to the tweet", () => {
-  assert.strictEqual(convert("tweet.html").markdown, "[Post by Chris Beiser (@ctbeiser)](https://x.com/ctbeiser/status/2011301974491480256)");
+function tweetOf(markdown) {
+  const match = markdown.match(/```tweet\n([\s\S]*?)\n```/);
+  assert.ok(match, "no tweet block in: " + markdown);
+  return JSON.parse(match[1]);
+}
+
+function tweetHtml(attrs) {
+  const encoded = JSON.stringify(attrs).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return `<div class="twitter-embed" data-attrs="${encoded}" data-component-name="Twitter2ToDOM"></div>`;
+}
+
+const sitePipeline = new MarkdownIt({ html: true }).use(tufteMarkdown).use(tweetEmbed);
+
+test("tweet embeds become tweet blocks with fixed key order", () => {
+  const { markdown } = convert("tweet.html");
+  assert.doesNotMatch(markdown, /Post by/);
+  const tweet = tweetOf(markdown);
+  assert.deepStrictEqual(Object.keys(tweet), ["url", "name", "username", "date", "text", "photos"]);
+  assert.strictEqual(tweet.url, "https://x.com/ctbeiser/status/2011301974491480256");
+  assert.strictEqual(tweet.name, "Chris Beiser");
+  assert.strictEqual(tweet.username, "ctbeiser");
+  assert.strictEqual(tweet.date, "2026-01-14T04:58:53.000Z");
+  assert.match(tweet.text, /^In 2026 you’re gonna start to meet people who are claudatouilling themselves\./);
+  assert.deepStrictEqual(tweet.photos, []);
+});
+
+test("tweet text loses its markup and decodes entities", () => {
+  const tweet = tweetOf(convert("tweet-markup.html").markdown);
+  assert.strictEqual(tweet.text, "@GRITCULT finally the power to make aphex twin videos is in the hands of the masses");
+  const entities = tweetOf(convertBody(tweetHtml({ url: "https://x.com/a/status/1", full_text: "a &amp; b &lt;c&gt; <b>d</b>" }), { slug: "s", slugs }).markdown);
+  assert.strictEqual(entities.text, "a & b <c> d");
+});
+
+test("both Substack date formats become ISO dates, and a bad date becomes null", () => {
+  assert.strictEqual(tweetOf(convert("tweet-markup.html").markdown).date, "2023-03-28T13:49:06.000Z");
+  assert.strictEqual(tweetOf(convertBody(tweetHtml({ url: "https://x.com/a/status/1", date: "nope" }), { slug: "s", slugs }).markdown).date, null);
+});
+
+test("a quoted tweet is carried with name, handle and text, minus its trailing t.co link", () => {
+  const tweet = tweetOf(convert("tweet-quoted.html").markdown);
+  assert.deepStrictEqual(tweet.quoted, { name: "The Independent", username: "Independent", text: "‘Something weird’ is going on with our universe, Nasa says" });
+  assert.deepStrictEqual(Object.keys(tweet).slice(-1), ["quoted"]);
+});
+
+test("three backticks in a tweet cannot close the fence", () => {
+  const { markdown } = convertBody(tweetHtml({ url: "https://x.com/a/status/1", full_text: "run ```rm``` now" }), { slug: "s", slugs });
+  assert.strictEqual((markdown.match(/```/g) || []).length, 2);
+  assert.ok(markdown.includes("\\u0060\\u0060\\u0060rm"));
+  assert.strictEqual(tweetOf(markdown).text, "run ```rm``` now");
+});
+
+test("a tweet embed without a URL fails loudly", () => {
+  assert.throws(() => convertBody(tweetHtml({ full_text: "hi" }), { slug: "s", slugs }), /Tweet embed has no URL/);
+});
+
+test("tweet photos are registered as post images and referenced by site path", () => {
+  const { markdown, images } = convert("tweet-photo.html");
+  const tweet = tweetOf(markdown);
+  assert.strictEqual(tweet.text, "");
+  assert.strictEqual(tweet.photos.length, 1);
+  assert.match(tweet.photos[0].src, /^\/assets\/blog\/s\/[0-9a-f]{16}\.jpg$/);
+  assert.strictEqual(tweet.photos[0].alt, "");
+  assert.deepStrictEqual(images.map((image) => image.sitePath), [tweet.photos[0].src]);
+  assert.deepStrictEqual(images[0].sources, ["https://pbs.substack.com/media/FrwpyYEWIBMG0uE.jpg"]);
+});
+
+test("each converted tweet fixture renders as a card through the site pipeline", () => {
+  for (const name of ["tweet.html", "tweet-markup.html", "tweet-photo.html", "tweet-quoted.html"]) {
+    const html = sitePipeline.render(convert(name).markdown);
+    assert.match(html, /<blockquote class="tweet" cite="https:\/\/(x|twitter)\.com\//, name);
+    assert.doesNotMatch(html, /<pre>|```/, name);
+  }
+  assert.match(sitePipeline.render(convert("tweet-quoted.html").markdown), /<blockquote class="tweet tweet-quoted">/);
+  assert.match(sitePipeline.render(convert("tweet-photo.html").markdown), /<img class="tweet-photo" src="\/assets\/blog\/s\//);
 });
 
 test("embedded post cards become links, rewritten when the post is synced", () => {

@@ -35,7 +35,7 @@ Facts from the live Substack data (fetched 2026-12-15, 79 posts):
 
 ### 1. A `tweet` fence holding JSON
 
-The block is a fenced code block with info string `tweet` and a JSON body, written with `JSON.stringify(data, null, 2)` and keys in a fixed order: `url`, `name`, `username`, `date`, `text`, `photos`, `quoted`. `photos` is an array of `{ "src", "alt" }` with site paths. `quoted` is present only when the embed has a quoted tweet, as `{ "name", "username", "text" }`. Backticks in the JSON are written as ```, so a tweet containing three backticks cannot close the fence early.
+The block is a fenced code block with info string `tweet` and a JSON body, written with `JSON.stringify(data, null, 2)` and keys in a fixed order: `url`, `name`, `username`, `date`, `text`, `photos`, `quoted`. `photos` is an array of `{ "src", "alt" }` with site paths. `quoted` is present only when the embed has a quoted tweet, as `{ "name", "username", "text" }`. Backticks in the JSON are written as `\u0060`, so a tweet containing three backticks cannot close the fence early.
 
 *Alternative:* raw HTML in the Markdown. Rejected: it puts card markup in 10 synced files and makes any restyle a re-sync. *Alternative:* YAML front matter inside the fence. Rejected: needs a YAML parser in the renderer, and JSON round-trips exactly.
 

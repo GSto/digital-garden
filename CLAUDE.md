@@ -47,6 +47,12 @@ npm run random      # Run random note script
 - The `listingSlug` filter is the same slug function, used by `layouts/post.html` to link type and blogchain labels
 - Unit tests in `lib/blog-listings.test.js` run with `npm test`
 
+**Tweet Cards** (lib/tweet-embed.js, _scripts/substack-sync/convert.js)
+- `npm run sync` writes each Substack tweet embed as a fenced `tweet` block of JSON: `url`, `name`, `username`, `date` (ISO), `text` (plain), `photos` (`src`, `alt`), and `quoted` when there is a quoted tweet
+- Tweet photos are downloaded into `assets/blog/<slug>/` with the post's other images
+- `lib/tweet-embed.js` is a markdown-it fence renderer, registered in `.eleventy.js`, that turns each block into a static card; nothing loads from X or Substack
+- Card markup lives only in the renderer, so restyling cards needs no re-sync
+
 **Note Organization and Homepage** (_data/noteIndex.js)
 - **Controls the primary note index page (homepage)**
 - Displays notes organized into topics with three-column layout: leftColumn, centerColumn, rightColumn

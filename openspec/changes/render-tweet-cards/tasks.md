@@ -2,16 +2,16 @@
 
 ## 1. Renderer
 
-- [ ] 1.1 Let `renderTweet()` in `lib/tweet-embed.js` render a nested quoted tweet with no `url`, showing name, handle and text and no meta line, while still throwing when the outer card has no URL; verify a unit test in `lib/tweet-embed.test.js` renders a URL-less quoted tweet and the existing no-URL test still throws
-- [ ] 1.2 Make the renderer omit the text paragraph when `text` is empty, and verify a unit test for an image-only tweet has no `tweet-text` element
+- [x] 1.1 Let `renderTweet()` in `lib/tweet-embed.js` render a nested quoted tweet with no `url`, showing name, handle and text and no meta line, while still throwing when the outer card has no URL; verify a unit test in `lib/tweet-embed.test.js` renders a URL-less quoted tweet and the existing no-URL test still throws
+- [x] 1.2 Make the renderer omit the text paragraph when `text` is empty, and verify a unit test for an image-only tweet has no `tweet-text` element
 
 ## 2. Converter
 
-- [ ] 2.1 Cut three fixtures from the live Substack data into `_scripts/substack-sync/test/fixtures/`: `tweet-markup.html` (the GSto embed with a `tweet-fake-link` span), `tweet-photo.html` (the image-only Laura Wendel embed) and `tweet-quoted.html` (the Melissa Graeber embed with a quoted tweet), add them to the fixture marker list in `convert.test.js`, and verify that test passes
-- [ ] 2.2 Replace the tweet branch of `embedLink()` in `convert.js` with a `tweet` fence per design.md decisions 1, 2 and 4 (fixed key order, ``` for backticks, plain text from the HTML fragment, trailing `t.co` link removed, ISO date), throwing on a missing URL; update the existing `tweet.html` test to expect the block, and verify new tests for markup removal and entity decoding, ISO dates from both Substack formats, the quoted tweet, a tweet containing three backticks, and the missing-URL error
-- [ ] 2.3 Register each tweet photo through `addImage()` and write its site path and alt text into `photos`; verify a test on `tweet-photo.html` that `images` contains the photo and the block's `src` is the same `/assets/blog/s/…` path
-- [ ] 2.4 Verify each converted tweet fixture renders through the site's markdown pipeline (tufte-markdown plus `tweetEmbed`) as a card, in a test in `convert.test.js`
-- [ ] 2.5 Update the "Tweet embeds" line in the substack-sync section of `CLAUDE.md`, if there is one, or add a line under Key Systems naming `lib/tweet-embed.js` and the `tweet` block format; verify the paths it names exist
+- [x] 2.1 Cut three fixtures from the live Substack data into `_scripts/substack-sync/test/fixtures/`: `tweet-markup.html` (the GSto embed with a `tweet-fake-link` span), `tweet-photo.html` (the image-only Laura Wendel embed) and `tweet-quoted.html` (the Melissa Graeber embed with a quoted tweet), add them to the fixture marker list in `convert.test.js`, and verify that test passes
+- [x] 2.2 Replace the tweet branch of `embedLink()` in `convert.js` with a `tweet` fence per design.md decisions 1, 2 and 4 (fixed key order, `\u0060` for backticks, plain text from the HTML fragment, trailing `t.co` link removed, ISO date), throwing on a missing URL; update the existing `tweet.html` test to expect the block, and verify new tests for markup removal and entity decoding, ISO dates from both Substack formats, the quoted tweet, a tweet containing three backticks, and the missing-URL error
+- [x] 2.3 Register each tweet photo through `addImage()` and write its site path and alt text into `photos`; verify a test on `tweet-photo.html` that `images` contains the photo and the block's `src` is the same `/assets/blog/s/…` path
+- [x] 2.4 Verify each converted tweet fixture renders through the site's markdown pipeline (tufte-markdown plus `tweetEmbed`) as a card, in a test in `convert.test.js`
+- [x] 2.5 Update the "Tweet embeds" line in the substack-sync section of `CLAUDE.md`, if there is one, or add a line under Key Systems naming `lib/tweet-embed.js` and the `tweet` block format; verify the paths it names exist
 
 ## 3. Sync and content
 
