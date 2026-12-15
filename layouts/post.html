@@ -7,7 +7,7 @@ layout: page.html
   <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
   <a class="post-type" href="/blog/type/{{ postType | listingSlug }}/">{{ postType }}</a>
   {% for chain in blogchains %}<a class="post-blogchain" href="/blog/blogchain/{{ chain | listingSlug }}/">{{ chain }}</a>{% endfor %}
-  <a class="post-original" href="{{ substackUrl }}">Read on State Transition</a>
+  <a class="post-original" href="{{ substackUrl }}" aria-label="Read on State Transition" title="Read on State Transition"><svg class="icon-substack" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a>
 </p>
 
 <section class="post-body">
