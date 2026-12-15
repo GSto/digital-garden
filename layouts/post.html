@@ -5,8 +5,8 @@ layout: page.html
 {% if subtitle %}<p class="subtitle">{{ subtitle }}</p>{% endif %}
 <p class="post-meta sans">
   <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
-  <span class="post-type">{{ postType }}</span>
-  {% for chain in blogchains %}<span class="post-blogchain">{{ chain }}</span>{% endfor %}
+  <a class="post-type" href="/blog/type/{{ postType | listingSlug }}/">{{ postType }}</a>
+  {% for chain in blogchains %}<a class="post-blogchain" href="/blog/blogchain/{{ chain | listingSlug }}/">{{ chain }}</a>{% endfor %}
   <a class="post-original" href="{{ substackUrl }}">Read on State Transition</a>
 </p>
 

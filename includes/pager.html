@@ -1,0 +1,7 @@
+{% if listing.pageCount > 1 %}
+<nav class="pager sans" aria-label="Pagination">
+  {% if listing.newerUrl %}<a class="pager-newer" href="{{ listing.newerUrl }}" rel="prev">Newer</a>{% endif %}
+  <span class="pager-count">Page {{ listing.pageNumber }} of {{ listing.pageCount }}</span>
+  {% if listing.olderUrl %}<a class="pager-older" href="{{ listing.olderUrl }}" rel="next">Older</a>{% endif %}
+</nav>
+{% endif %}

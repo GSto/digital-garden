@@ -40,6 +40,13 @@ npm run random      # Run random note script
 - Backlinks appear at bottom of each note that at least one other note links to
 - A `preview` field is computed for each backlink but never displayed; there are no hover cards
 
+**Blog Listings** (lib/blog-listings.js, blog.html, includes/post-entry.html, includes/pager.html)
+- `buildListings()` splits posts into pages of 20 for the index, each post type and each blogchain; `.eleventy.js` exposes them as the `blogListings` collection
+- `blog.html` is the only listing template: it paginates `blogListings` with size 1, so one template builds every listing page
+- URLs: `/blog/`, `/blog/page/<n>/`, `/blog/type/<slug>/`, `/blog/blogchain/<slug>/`, each with `page/<n>/` after page 1
+- The `listingSlug` filter is the same slug function, used by `layouts/post.html` to link type and blogchain labels
+- Unit tests in `lib/blog-listings.test.js` run with `npm test`
+
 **Note Organization and Homepage** (_data/noteIndex.js)
 - **Controls the primary note index page (homepage)**
 - Displays notes organized into topics with three-column layout: leftColumn, centerColumn, rightColumn

@@ -1,5 +1,6 @@
 const tufteMarkdown = require('./lib/tufte-markdown');
 const pluginRss = require("@11ty/eleventy-plugin-rss");
+const blogListings = require("./lib/blog-listings");
 
 module.exports = function (eleventyConfig) {
   const markdownIt = require("markdown-it");
@@ -42,6 +43,13 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addCollection("posts", function (collection) {
     return collection.getFilteredByGlob(["blog/*.md"]).sort((a, b) => b.date - a.date);
   });
+
+  eleventyConfig.addCollection("blogListings", function (collection) {
+    const posts = collection.getFilteredByGlob(["blog/*.md"]).sort((a, b) => b.date - a.date);
+    return blogListings.buildListings(posts, { pageSize: 20 });
+  });
+
+  eleventyConfig.addFilter("listingSlug", blogListings.slug);
 
   eleventyConfig.addFilter("readableDate", (date) =>
     new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })

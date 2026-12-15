@@ -161,6 +161,22 @@ article {
   padding: 0 0.5rem;
 }
 
+.post-meta a.post-type,
+.post-meta a.post-blogchain {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-meta a.post-type:hover,
+.post-meta a.post-blogchain:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.post-meta a.post-blogchain:hover {
+  background-color: #f1efe6;
+}
+
 .post-body p {
   margin-top: 2.2rem;
   margin-bottom: 2.2rem;
@@ -265,6 +281,51 @@ article {
   flex: 0 0 9rem;
 }
 
+.listing-label {
+  margin: 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tufte-brown);
+}
+
+.listing-label + .listing-name {
+  margin-top: 0.5rem;
+}
+
+nav.pager {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2rem;
+  width: 55%;
+  margin: 2rem 0 3rem;
+  padding: 0;
+  border-bottom: none;
+  font-size: 1.1rem;
+}
+
+.pager a {
+  text-decoration: none;
+}
+
+.pager a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pager-newer::before {
+  content: "\2190\00a0";
+}
+
+.pager-older::after {
+  content: "\00a0\2192";
+}
+
+.pager-count {
+  color: var(--tufte-brown);
+}
+
 .post-entry-image img {
   display: block;
   width: 100%;
@@ -292,6 +353,11 @@ article {
   .post-entry-image {
     flex-basis: 5.5rem;
   }
+
+  nav.pager {
+    width: 100%;
+    gap: 1.25rem;
+  }
 }
 
 /* Dark mode navigation */
@@ -312,6 +378,19 @@ article {
 
   .post-list li.post-entry {
     border-bottom-color: #333;
+  }
+
+  .listing-label,
+  .pager-count {
+    color: #aaa;
+  }
+
+  nav.pager {
+    border-bottom: none;
+  }
+
+  .post-meta a.post-blogchain:hover {
+    background-color: #2a2a2a;
   }
 }
 
