@@ -39,7 +39,21 @@ I had a lightbulb moment with AI. I was about to assign a ticket to a junior dev
 
 If you can break a piece of work into a small function that requires limited context, there’s a good chance ChatGPT can write it for you and write it faster than you can. 
 
-[Post by Swizec Teller writing a book you’ll wanna read (@Swizec)](https://twitter.com/Swizec/status/1641519844213555200)
+```tweet
+{
+  "url": "https://twitter.com/Swizec/status/1641519844213555200",
+  "name": "Swizec Teller writing a book you’ll wanna read",
+  "username": "Swizec",
+  "date": "2023-03-30T19:16:43.000Z",
+  "text": "seriously, if you're not using this yet, you're wrong",
+  "photos": [
+    {
+      "src": "/assets/blog/the-wordpressificaion-of-work/tweet-1641519844213555200-1.jpg",
+      "alt": ""
+    }
+  ]
+}
+```
 
 ## **Knowing the tools** 
 
@@ -80,4 +94,18 @@ Personally, I’m excited to see what my work looks like in two years. And besid
 And finally, a moment of gratitude  
   
 
-[Post by Visakan Veerasamy (@visakanv)](https://twitter.com/visakanv/status/1641721793160552448)
+```tweet
+{
+  "url": "https://twitter.com/visakanv/status/1641721793160552448",
+  "name": "Visakan Veerasamy",
+  "username": "visakanv",
+  "date": "2023-03-31T08:39:11.000Z",
+  "text": "\"give me an argument as to why I should be joyful\" – one could try, but it's the wrong frame entirely, and a self-defeating one. joy is freedom from the shackles of narrow utilitarianism. joy is when you realize arguments exist to serve you, not the other way around",
+  "photos": [
+    {
+      "src": "/assets/blog/the-wordpressificaion-of-work/tweet-1641721793160552448-1.png",
+      "alt": ""
+    }
+  ]
+}
+```

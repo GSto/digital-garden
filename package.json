@@ -6,7 +6,7 @@
     "start": "eleventy --serve",
     "compile": "eleventy",
     "random": "node _scripts/random.js",
-    "test": "npm test --prefix lib/tufte-markdown && node --test \"_scripts/substack-sync/test/*.test.js\" lib/blog-listings.test.js",
+    "test": "npm test --prefix lib/tufte-markdown && node --test \"_scripts/substack-sync/test/*.test.js\" lib/blog-listings.test.js lib/tweet-embed.test.js",
     "sync": "node _scripts/substack-sync/index.js"
   },
   "repository": {

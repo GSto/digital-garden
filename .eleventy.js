@@ -1,6 +1,7 @@
 const tufteMarkdown = require('./lib/tufte-markdown');
 const pluginRss = require("@11ty/eleventy-plugin-rss");
 const blogListings = require("./lib/blog-listings");
+const { tweetEmbed } = require("./lib/tweet-embed");
 
 module.exports = function (eleventyConfig) {
   const markdownIt = require("markdown-it");
@@ -11,6 +12,7 @@ module.exports = function (eleventyConfig) {
 
   const md = markdownIt(markdownItOptions)
     .use(tufteMarkdown)
+    .use(tweetEmbed)
     .use(function (md) {
       // Recognize Mediawiki links ([[text]])
       md.linkify.add("[[", {
