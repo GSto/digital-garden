@@ -156,11 +156,6 @@ article {
   text-transform: lowercase;
 }
 
-.post-blogchain {
-  border: 1px solid currentColor;
-  padding: 0 0.5rem;
-}
-
 .post-meta a.post-type,
 .post-meta a.post-blogchain {
   color: inherit;
@@ -171,10 +166,6 @@ article {
 .post-meta a.post-blogchain:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
-}
-
-.post-meta a.post-blogchain:hover {
-  background-color: #f1efe6;
 }
 
 .post-body p {
@@ -387,10 +378,6 @@ nav.pager {
 
   nav.pager {
     border-bottom: none;
-  }
-
-  .post-meta a.post-blogchain:hover {
-    background-color: #2a2a2a;
   }
 }
 
