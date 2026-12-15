@@ -48,7 +48,7 @@ If you can break a piece of work into a small function that requires limited con
   "text": "seriously, if you're not using this yet, you're wrong",
   "photos": [
     {
-      "src": "/assets/blog/the-wordpressificaion-of-work/tweet-1641519844213555200-1.jpg",
+      "src": "/assets/blog/the-wordpressificaion-of-work/340319ad8b67bd64.jpg",
       "alt": ""
     }
   ]
@@ -103,7 +103,7 @@ And finally, a moment of gratitude
   "text": "\"give me an argument as to why I should be joyful\" – one could try, but it's the wrong frame entirely, and a self-defeating one. joy is freedom from the shackles of narrow utilitarianism. joy is when you realize arguments exist to serve you, not the other way around",
   "photos": [
     {
-      "src": "/assets/blog/the-wordpressificaion-of-work/tweet-1641721793160552448-1.png",
+      "src": "/assets/blog/the-wordpressificaion-of-work/6262ffca1b792532.png",
       "alt": ""
     }
   ]

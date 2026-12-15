@@ -43,7 +43,16 @@ Internet hyperbole aside, here’s what’s been going on at the bird site:
 -   **Losing 83.5% of the engineering staff.** Can Twitter handle the world cup on a skeleton crew? that remains to be seen.
     
 
-[Post by Mosquito Capital (@MosquitoCapital)](https://twitter.com/MosquitoCapital/status/1593541177965678592)
+```tweet
+{
+  "url": "https://twitter.com/MosquitoCapital/status/1593541177965678592",
+  "name": "Mosquito Capital",
+  "username": "MosquitoCapital",
+  "date": "2022-11-18T09:46:38.000Z",
+  "text": "I've seen a lot of people asking \"why does everyone think Twitter is doomed?\"\n\nAs an SRE and sysadmin with 10+ years of industry experience, I wanted to write up a few scenarios that are real threats to the integrity of the bird site over the coming weeks.",
+  "photos": []
+}
+```
 
 Twitter may not “die,” but do websites of a certain scale ever truly die? technically, Myspace and Digg are still around, withered husks of their former selves.
 
@@ -80,7 +89,25 @@ No friends, only algorithms.
 
 Mark Zuckerberg realizes that the old Facebook is going, which is why he has spent so much money trying to make Metaverse happen that his company is now worth less than Home Depot.
 
-[Post by D🌑CFUTURE (@topherflorence)](https://twitter.com/topherflorence/status/1592677748383719424)
+```tweet
+{
+  "url": "https://twitter.com/topherflorence/status/1592677748383719424",
+  "name": "D🌑CFUTURE",
+  "username": "topherflorence",
+  "date": "2022-11-16T00:35:40.000Z",
+  "text": "\"visit goth target in the metaverse\"",
+  "photos": [
+    {
+      "src": "/assets/blog/social-media-has-reached-its-definitive/a0054fd309224461.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/blog/social-media-has-reached-its-definitive/ddb91a79ce96f03f.jpg",
+      "alt": ""
+    }
+  ]
+}
+```
 
 ## A new challenger approaches
 

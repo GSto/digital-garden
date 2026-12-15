@@ -65,4 +65,18 @@ Now the boundaries are moving. You’re either above the LLM or below the LLM
 
 ### A good tweet
 
-[Post by Laura Wendel (@Lauramaywendel)](https://twitter.com/lauramaywendel/status/1638230338966003733)
+```tweet
+{
+  "url": "https://twitter.com/lauramaywendel/status/1638230338966003733",
+  "name": "Laura Wendel",
+  "username": "Lauramaywendel",
+  "date": "2023-03-21T17:25:24.000Z",
+  "text": "",
+  "photos": [
+    {
+      "src": "/assets/blog/drowning-below-the-llm/9c814cbba4a65a99.jpg",
+      "alt": ""
+    }
+  ]
+}
+```

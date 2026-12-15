@@ -92,7 +92,16 @@ Honestly, I think that if you don't get fired at least once, you aren't playing 
 
 You should know going into it that playing up takes work. Playing up is playing on hard mode, with all the benefits and costs. If you are someone who always wants to leave work and work and not think about it outside of 9 to 5, then this strategy isn't for you. Even with on-the-job learning, you'll likely need to invest extra time and resources into skilling up.
 
-[Post by Steph Smith (@stephsmithio)](https://twitter.com/stephsmithio/status/1515354871217614851)
+```tweet
+{
+  "url": "https://twitter.com/stephsmithio/status/1515354871217614851",
+  "name": "Steph Smith",
+  "username": "stephsmithio",
+  "date": "2022-04-16T15:42:09.000Z",
+  "text": "The idea that you likely need to work harder than the average person to be more successful than the average person (in whatever domain — business, exercise, etc) should not be controversial.",
+  "photos": []
+}
+```
 
 But if this is a challenge you want to take on, how can you get started?
 

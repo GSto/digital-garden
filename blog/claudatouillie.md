@@ -14,7 +14,16 @@ My feeds have been overrun with [take](https://www.lennysnewsletter.com/p/how-to
 
 [Opus 4.5](https://www.anthropic.com/news/claude-opus-4-5) was a step-level change. Anthropic's model hit a point where it's smart, fast, and reliable enough that people, myself included, can hand off tasks to it with a good amount of confidence. Then [Clawdbot](https://clawd.bot/) got people's heads turning. The "Claude Code for everyone" era begins. I am become Linguini, Opus, my rat.
 
-[Post by Chris Beiser (@ctbeiser)](https://x.com/ctbeiser/status/2011301974491480256)
+```tweet
+{
+  "url": "https://x.com/ctbeiser/status/2011301974491480256",
+  "name": "Chris Beiser",
+  "username": "ctbeiser",
+  "date": "2026-01-14T04:58:53.000Z",
+  "text": "In 2026 you’re gonna start to meet people who are claudatouilling themselves. They will be fitter, happier, and more productive than they have ever been before and also very boring.",
+  "photos": []
+}
+```
 
 I was already keeping an engineering manager notebook, inspired by [the CTO's hidden notebook](https://7ctos.com/the-ctos-hidden-notebook-by-etienne-de-bruin/). I've long believed in the [file over app](https://stephango.com/file-over-app) philosophy. I was already using Claude Code for note cleanup and line editing. Then, my step-level change came when I watched Alex Hillman's video demonstrating his "JFDI system":
 

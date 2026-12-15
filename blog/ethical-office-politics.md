@@ -12,7 +12,16 @@ templateEngineOverride: "md"
 
 This tweet about office politics and relationships generated some interesting responses. Lot’s to unpack here:
 
-[Post by Glenn Stovall - statetransition.substack.com (@GSto)](https://twitter.com/GSto/status/1598534893654392833)
+```tweet
+{
+  "url": "https://twitter.com/GSto/status/1598534893654392833",
+  "name": "Glenn Stovall - statetransition.substack.com",
+  "username": "GSto",
+  "date": "2022-12-02T04:29:52.000Z",
+  "text": "gobsmacked at the number of software engineer \"systems thinkers\" who say \"promotions are just about politics and relationships\" and can't make the next logical step to: \"I should get better at politics and relationships\"",
+  "photos": []
+}
+```
 
 I saw a few primary reasons why people felt this way: 
 
@@ -158,7 +167,16 @@ Some books I highly recommend on improving social interaction. 
 
 I’d also recommend this thread about ‘reply game’, and think about how you can apply it to conversations in a professional context.
 
-[Post by Visakan Veerasamy ⛵️ (@visakanv)](https://twitter.com/visakanv/status/1039420186586038273)
+```tweet
+{
+  "url": "https://twitter.com/visakanv/status/1039420186586038273",
+  "name": "Visakan Veerasamy ⛵️",
+  "username": "visakanv",
+  "date": "2018-09-11T07:47:38.000Z",
+  "text": "There is an art to replying and commenting, and probably like 60-70% of people I’ve seen on the internet fail at it. The important thing is not to speak your mind, but to “support” the OP. You can support them by disagreeing well & you can “mis-support”  them by agreeing stupidly",
+  "photos": []
+}
+```
 
 And some stuff on career strategy:
 

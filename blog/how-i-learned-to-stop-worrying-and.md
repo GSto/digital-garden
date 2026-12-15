@@ -12,7 +12,16 @@ templateEngineOverride: "md"
 
 There have been six(6) federal fund rate hikes in 2022.  [J-Pow](https://en.wikipedia.org/wiki/Jerome_Powell) cannot be contained. For millennials, this is the first time they’ve seen this in their adult lives. How do you cope with entering a new economic environment you’ve never seen before? 
 
-[Post by Drew Austin (@kneelingbus)](https://twitter.com/kneelingbus/status/1537864690340175873)
+```tweet
+{
+  "url": "https://twitter.com/kneelingbus/status/1537864690340175873",
+  "name": "Drew Austin",
+  "username": "kneelingbus",
+  "date": "2022-06-17T18:28:08.000Z",
+  "text": "what if you discovered that your whole personality depended on low interest rates",
+  "photos": []
+}
+```
 
 First, some perspective:
 
@@ -42,7 +51,16 @@ A fraud like Theranos can only exist in a low-interest-rate world. The reason pe
 
 But now it’s find out season, and she’s getting 11 years.
 
-[Post by Bucco *Parody* Capital (@buccocapital)](https://twitter.com/buccocapital/status/1591464179307012096)
+```tweet
+{
+  "url": "https://twitter.com/buccocapital/status/1591464179307012096",
+  "name": "Bucco *Parody* Capital",
+  "username": "buccocapital",
+  "date": "2022-11-12T16:13:22.000Z",
+  "text": "Fascinating week\n\nNo red wave\nElon gets clowned\nFTX blows up\n\nAfter 3yr of nothing making sense, and the absurd reigning supreme, this week was absurd exactly b/c logic + common sense prevailed\n\nFor 3 yrs you’d be like this is dumb this shouldn’t work. But it did\n\nUntil this week",
+  "photos": []
+}
+```
 
 While it’s nice to see a huckster get what’s coming to her, the more important impact is how it affects our day-to-day life.
 

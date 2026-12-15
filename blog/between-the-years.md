@@ -53,7 +53,21 @@ We all know the last week of the year doesn’t count, so why not make it offici
 
 It’s a time of *aggressively* not doing anything. It’s about avoiding disturbances from the outside world and spending time with family, whatever that means to you.
 
-[Post by Norwegian Frankfurter (@ScandiTina)](https://twitter.com/ScandiTina/status/1607294996654301185)
+```tweet
+{
+  "url": "https://twitter.com/ScandiTina/status/1607294996654301185",
+  "name": "Norwegian Frankfurter",
+  "username": "ScandiTina",
+  "date": "2022-12-26T08:39:23.000Z",
+  "text": "Good morning lovely Tweeps... Day 1 of \"Romjul\" 🇳🇴 is here... also known as \"Zwischen die Jahre\" in 🇩🇪! That tricksy week between Christmas and New Year, when the days morph into one long repeat fest of eat, slob, rest, etc.* happens!! 🤪😆😂\n\n*unless you're working, obvs. 😬🙁",
+  "photos": [
+    {
+      "src": "/assets/blog/between-the-years/4bd504f628256d91.jpg",
+      "alt": ""
+    }
+  ]
+}
+```
 
 # Renewal
 
@@ -85,7 +99,16 @@ What alternatives can we design that don’t run into the same problems as tradi
 4.  **Don’t** - You don’t have to set goals or strive for change.
     
 
-[Post by Glenn Stovall - statetransition.substack.com (@GSto)](https://twitter.com/GSto/status/1604120747005382656)
+```tweet
+{
+  "url": "https://twitter.com/GSto/status/1604120747005382656",
+  "name": "Glenn Stovall - statetransition.substack.com",
+  "username": "GSto",
+  "date": "2022-12-17T14:26:03.000Z",
+  "text": "fuck moderation. 2023 is the year of min-maxing\n\nfive star restaurants out eating in. sobriety. deep focus on the clock, unparalleled fucking around off the clock",
+  "photos": []
+}
+```
 
 # 2023
 

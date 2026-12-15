@@ -10,7 +10,21 @@ coverImage: "/assets/blog/dose-of-disorder-2/e5e40aab-d548-4fdd-972c-eed3c5a20f7
 templateEngineOverride: "md"
 ---
 
-[Post by Melissa Graeber (@melissagraeber)](https://twitter.com/melissagraeber/status/1527696439844827136)
+```tweet
+{
+  "url": "https://twitter.com/melissagraeber/status/1527696439844827136",
+  "name": "Melissa Graeber",
+  "username": "melissagraeber",
+  "date": "2022-05-20T17:03:09.000Z",
+  "text": "“vibes are off,” NASA confirms",
+  "photos": [],
+  "quoted": {
+    "name": "The Independent",
+    "username": "Independent",
+    "text": "‘Something weird’ is going on with our universe, Nasa says"
+  }
+}
+```
 
 # [Can you resolve to rethink about how you think about change?](https://createadaptablelife.com/2022/12/can-you-resolve-to-rethink-about-how-you-think-about-change.html)
 

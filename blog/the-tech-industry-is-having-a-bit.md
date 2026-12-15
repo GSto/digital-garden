@@ -42,7 +42,16 @@ For me personally, I’ll see where I fit into the new tech scene or if I leave 
 
 ## Top score
 
-[Post by Glenn Stovall - statetransition.substack.com (@GSto)](https://twitter.com/GSto/status/1640712620599832586)
+```tweet
+{
+  "url": "https://twitter.com/GSto/status/1640712620599832586",
+  "name": "Glenn Stovall - statetransition.substack.com",
+  "username": "GSto",
+  "date": "2023-03-28T13:49:06.000Z",
+  "text": "@GRITCULT finally the power to make aphex twin videos is in the hands of the masses",
+  "photos": []
+}
+```
 
 I’ve written so many threads met with silence. Clearly, my time on Twitter would be better spent coming up with quips in the replies.
 
