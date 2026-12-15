@@ -14,7 +14,7 @@ The site SHALL build one page per synced post at `/blog/<slug>/`, where `<slug>`
 - **THEN** the post is served at `/blog/jenkins-strategems/`
 
 ### Requirement: Post metadata display
-Each post page SHALL show the title, the subtitle when present, the original publish date, the post type, each blogchain, and a link to the original post on Substack. The post type SHALL link to its type listing page and each blogchain SHALL link to its blogchain listing page.
+Each post page SHALL show the title, the subtitle when present, the original publish date, the post type, each blogchain, and a link to the original post on Substack. The post type SHALL link to its type listing page and each blogchain SHALL link to its blogchain listing page. Blogchain labels SHALL be styled the same as the post type label, as plain text with no border or background.
 
 #### Scenario: Post with a blogchain
 - **WHEN** a reader opens a post in the "Prompt Protocols" blogchain
@@ -31,6 +31,14 @@ Each post page SHALL show the title, the subtitle when present, the original pub
 #### Scenario: Blogchain label links
 - **WHEN** a reader clicks the "Prompt Protocols" blogchain label on a post page
 - **THEN** they reach `/blog/blogchain/prompt-protocols/`
+
+#### Scenario: Blogchain label matches type label
+- **WHEN** a reader views a post in the "Prompt Protocols" blogchain, in light or dark mode
+- **THEN** the "prompt protocols" label has the same colour, size and text style as the type label, and no border, padding or background box
+
+#### Scenario: Blogchain label hover
+- **WHEN** a reader hovers over a blogchain label
+- **THEN** it underlines, as the type label does, and shows no background shading
 
 ### Requirement: Canonical URL
 Each post page SHALL declare its original Substack URL as its canonical URL. Pages other than blog posts SHALL keep their current canonical URL.
